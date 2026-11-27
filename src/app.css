@@ -39,7 +39,7 @@
   @media (max-width:900px){.wheel-wrap{position:static}}
   svg.wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(42,41,37,.10))}
   .seg path{stroke:var(--line);stroke-width:1.4;transition:opacity .25s ease, filter .25s ease;cursor:pointer}
-  .seg text{pointer-events:none;fill:var(--ink);font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.02em;transition:opacity .25s ease}
+  .seg text{pointer-events:none;fill:var(--ink);font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.02em;transition:opacity .25s ease}
   .seg:hover path{filter:brightness(.94)}
   .seg:focus{outline:none}
   .seg:focus-visible path{stroke:var(--focus);stroke-width:4}
@@ -48,7 +48,7 @@
   .seg.sel path{stroke-width:3.5}
   .hub{cursor:pointer}
   .hub circle{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
-  .hub text{font-family:var(--serif);font-size:19px;fill:var(--ink);pointer-events:none}
+  .hub text{font-family:var(--serif);font-size:25px;fill:var(--ink);pointer-events:none}
   .hub:focus-visible circle{stroke:var(--focus);stroke-width:4}
   .zoombar{display:flex;justify-content:center;gap:var(--s2);margin:var(--s4) 0 0;flex-wrap:wrap}
   .zoombar button{font:inherit;font-size:15px;font-weight:500;min-width:48px;min-height:48px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}

@@ -10,31 +10,31 @@ const HELP_HTML = `
 
 const CORES = {
   interpretacion:{
-    name:"Interpretation", color:"var(--interp)",
+    name:"Interpretation", wl:["INTERPRE-","TATION"], color:"var(--interp)",
     def:"When you read reality in a personal or emotional way.",
     funcion:"Your mind tries to make quick sense of what's happening using what you feel and what you've lived before. The problem is that what you imagine or feel doesn't always match what is actually happening.",
     hacer:["Separate the facts from your interpretation: what exactly happened, and what did you add?","Look for evidence for and against before you reach a conclusion.","If you can, ask instead of assuming.","Come up with at least two other possible explanations."]
   },
   rigido:{
-    name:"Rigid thinking", color:"var(--rigido)",
+    name:"Rigid thinking", wl:["RIGID","THINKING"], color:"var(--rigido)",
     def:"When your mind needs absolute certainty.",
     funcion:"Thinking in black and white saves energy and feels like control, but it leaves out the grey areas, which is where almost everything happens.",
     hacer:["Look for the middle ground: what lies between all and nothing?","Swap «always» and «never» for «sometimes» or «this time».","Separate what you did from who you are.","Ask yourself which part depends on you and which part doesn't."]
   },
   amplificacion:{
-    name:"Magnifying the negative", color:"var(--ampli)",
+    name:"Magnifying the negative", wl:["MAGNIFYING","THE NEGATIVE"], color:"var(--ampli)",
     def:"When your mind makes the danger or the problem bigger.",
     funcion:"Your mind tries to protect you by expecting the worst. But exaggerating the risk leaves you with more anxiety and fewer resources to face it.",
     hacer:["Put the problem on a scale: how serious is it from 1 to 10? And a year from now?","Think of the worst case, the best case and the most likely one.","Remember other times you imagined the worst and it didn't happen.","Focus on the next concrete step you can take."]
   },
   expectativas:{
-    name:"Expectations and demands", color:"var(--expect)",
+    name:"Expectations and demands", wl:["EXPECTATIONS","AND DEMANDS"], color:"var(--expect)",
     def:"When you impose rules on yourself or expect things to be a certain way.",
     funcion:"Rules help you make sense of the world, but when they're rigid they turn into pressure and frustration, for you and for others.",
     hacer:["Swap «should» for «I'd like to» or «I'd prefer».","Ask yourself where that rule comes from and whether it still serves you.","Accept that not everything depends on merit or effort.","Be as flexible with yourself as you would be with someone you love."]
   },
   filtro:{
-    name:"Reality filter", color:"var(--filtro)",
+    name:"Reality filter", wl:["REALITY","FILTER"], color:"var(--filtro)",
     def:"When your mind focuses on part of the information and ignores the rest.",
     funcion:"Paying attention to what could go wrong helps you look after yourself. But if that's all you see, the picture you're left with is incomplete.",
     hacer:["Zoom out: what else happened besides that?","Also write down what went well, even if it seems small.","Ask yourself what someone on the outside would see.","Before predicting, look for concrete facts."]

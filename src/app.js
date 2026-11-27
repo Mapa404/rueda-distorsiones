@@ -44,9 +44,10 @@ syncSound();
 
 // ---------- rueda SVG ----------
 const NS = "http://www.w3.org/2000/svg";
-const HUB = 100;
-const R = [[HUB,265],[265,490]];
-const FONT = [17,15];
+const HUB = 88;
+const R = [[HUB,285],[285,496]];
+const FONT = [24,23];
+const MAXC = [10,11];
 const svg = document.getElementById("wheel");
 const pt = (r,a) => [r*Math.sin(a*Math.PI/180), -r*Math.cos(a*Math.PI/180)];
 function arc(r1,r2,a1,a2){
@@ -62,16 +63,26 @@ function placeText(t){
   t.setAttribute("transform", `translate(${t._x} ${t._y}) rotate(${abs-theta})`);
 }
 function setTheta(v){ theta = ((v%360)+360)%360; rotG.setAttribute("transform", `rotate(${theta})`); texts.forEach(placeText); }
-// parte el texto en dos líneas si es largo, lo más parejas posible
-function splitLabel(txt){
-  const w = txt.split(" ");
-  if(txt.length <= 14 || w.length < 2) return [txt];
-  let best = [txt], score = Infinity;
-  for(let i=1;i<w.length;i++){
-    const a = w.slice(0,i).join(" "), b = w.slice(i).join(" "), m = Math.max(a.length,b.length);
-    if(m < score){ score = m; best = [a,b]; }
-  }
-  return best;
+// corta palabras largas con guion (para que la letra no tenga que achicarse)
+const HYPH = {"PERSONALIZACIÓN":"PERSONALI-|ZACIÓN","GENERALIZACIÓN":"GENERALI-|ZACIÓN","INTERPRETACIÓN":"INTERPRE-|TACIÓN",
+  "CATASTROFISMO":"CATASTRO-|FISMO","AMPLIFICACIÓN":"AMPLIFI-|CACIÓN","RAZONAMIENTO":"RAZONA-|MIENTO","EXPECTATIVAS":"EXPECTA-|TIVAS",
+  "ETIQUETACIÓN":"ETIQUE-|TACIÓN","MAXIMIZACIÓN":"MAXIMI-|ZACIÓN","MINIMIZACIÓN":"MINIMI-|ZACIÓN","ABSTRACCIÓN":"ABSTRAC-|CIÓN",
+  "ADIVINACIÓN":"ADIVI-|NACIÓN","PENSAMIENTO":"PENSA-|MIENTO",
+  "PERSONALIZATION":"PERSONAL-|IZATION","OVERGENERALIZATION":"OVERGENER-|ALIZATION","INTERPRETATION":"INTERPRE-|TATION",
+  "CATASTROPHIZING":"CATASTRO-|PHIZING","MAGNIFICATION":"MAGNIFI-|CATION","MAGNIFYING":"MAGNIFY-|ING","MINIMIZATION":"MINIMI-|ZATION",
+  "EXPECTATIONS":"EXPECTA-|TIONS","DISTORTIONS":"DISTOR-|TIONS","ABSTRACTION":"ABSTRAC-|TION","SELECTIVE":"SELEC-|TIVE",
+  "EMOTIONAL":"EMOTION-|AL","REASONING":"REASON-|ING","ALL-OR-NOTHING":"ALL-OR-|NOTHING","GENERALIZATION":"GENERALI-|ZATION"};
+function splitLabel(txt, max){
+  const words = [];
+  txt.split(" ").forEach(w => { if(w.length > max && HYPH[w]) words.push(...HYPH[w].split("|")); else words.push(w); });
+  const lines = [];
+  words.forEach(w => {
+    const last = lines[lines.length-1];
+    if(last !== undefined && !last.endsWith("-") && (last+" "+w).length <= max) lines[lines.length-1] = last+" "+w;
+    else if(last !== undefined && last.endsWith("-") && (last+w).length <= max) lines[lines.length-1] = last.slice(0,-1)+w;
+    else lines.push(w);
+  });
+  return lines;
 }
 // achica la letra si una palabra no entra en el anillo
 function fitTexts(){
@@ -94,15 +105,15 @@ function addSeg(n, a1, a2){
   t._x = x; t._y = y; t._mid = mid; texts.push(t); placeText(t);
   t.setAttribute("text-anchor","middle"); t.setAttribute("dominant-baseline","central");
   t.setAttribute("font-size", FONT[n.level]);
-  if(n.level===0){ t.setAttribute("font-family","Fraunces, Georgia, serif"); t.style.fontFamily="var(--serif)"; t.style.letterSpacing=".06em"; }
-  const lines = splitLabel(n.name.toUpperCase());
+  if(n.level===0){ t.setAttribute("font-family","Fraunces, Georgia, serif"); t.style.fontFamily="var(--serif)"; t.style.letterSpacing=".03em"; }
+  const lines = (n.level===0 && CORES[n.core].wl) || splitLabel(n.name.toUpperCase(), MAXC[n.level]);
   lines.forEach((ln,i) => {
     const sp = document.createElementNS(NS,"tspan");
     sp.setAttribute("x","0");
     sp.setAttribute("dy", i ? "1.15em" : `${-(lines.length-1)*0.575}em`);
     sp.textContent = ln; t.appendChild(sp);
   });
-  t._avail = r2 - r1 - 30; t._fs = FONT[n.level];
+  t._avail = r2 - r1 - 24; t._fs = FONT[n.level];
   g.appendChild(t);
   g.addEventListener("click", () => { if(dragged) return; select(n.id); });
   g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(n.id); }});
@@ -120,7 +131,7 @@ roots.forEach(core => {
 const hub = document.createElementNS(NS,"g");
 hub.setAttribute("class","hub"); hub.setAttribute("tabindex","0"); hub.setAttribute("role","button");
 hub.setAttribute("aria-label",T.home);
-hub.innerHTML = `<circle r="${HUB}"/><text text-anchor="middle" y="-6">${T.hub1}</text><text text-anchor="middle" y="18">${T.hub2}</text>`;
+hub.innerHTML = `<circle r="${HUB}"/><text text-anchor="middle" y="-5">${T.hub1}</text><text text-anchor="middle" y="24">${T.hub2}</text>`;
 hub.addEventListener("click", () => select(null));
 hub.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(null); }});
 svg.appendChild(hub);

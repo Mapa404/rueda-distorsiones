@@ -10,31 +10,31 @@ const HELP_HTML = `
 // Cada familia: nombre, color, definición, por qué aparece y qué hacer.
 const CORES = {
   interpretacion:{
-    name:"Interpretación", color:"var(--interp)",
+    name:"Interpretación", wl:["INTERPRE-","TACIÓN"], color:"var(--interp)",
     def:"Cuando interpretás la realidad de forma personal o emocional.",
     funcion:"Tu mente intenta darle sentido rápido a lo que pasa usando lo que sentís y lo que ya viviste. El problema es que lo que imaginás o sentís no siempre coincide con lo que pasa.",
     hacer:["Separá los hechos de tu interpretación: ¿qué pasó exactamente y qué le agregaste vos?","Buscá evidencia a favor y en contra antes de sacar una conclusión.","Si podés, preguntá en lugar de suponer.","Pensá al menos dos explicaciones posibles más."]
   },
   rigido:{
-    name:"Pensamiento rígido", color:"var(--rigido)",
+    name:"Pensamiento rígido", wl:["PENSAMIENTO","RÍGIDO"], color:"var(--rigido)",
     def:"Cuando tu mente necesita certezas absolutas.",
     funcion:"Pensar en blanco o negro ahorra energía y da sensación de control, pero deja afuera los grises, que es donde pasa casi todo.",
     hacer:["Buscá los puntos medios: ¿qué hay entre el todo y la nada?","Cambiá «siempre» y «nunca» por «a veces» o «esta vez».","Separá lo que hiciste de quién sos.","Preguntate qué parte depende de vos y qué parte no."]
   },
   amplificacion:{
-    name:"Amplificación de lo negativo", color:"var(--ampli)",
+    name:"Amplificación de lo negativo", wl:["AMPLIFICACIÓN","DE LO NEGATIVO"], color:"var(--ampli)",
     def:"Cuando tu mente agranda el peligro o el problema.",
     funcion:"Tu mente intenta protegerte anticipando lo peor. Pero exagerar el riesgo te deja con más angustia y menos recursos para enfrentarlo.",
     hacer:["Poné el problema en escala: ¿qué tan grave es del 1 al 10? ¿Y dentro de un año?","Pensá en el peor escenario, el mejor y el más probable.","Recordá otras veces que imaginaste lo peor y no pasó.","Enfocate en el próximo paso concreto que sí podés dar."]
   },
   expectativas:{
-    name:"Expectativas y exigencias", color:"var(--expect)",
+    name:"Expectativas y exigencias", wl:["EXPECTATIVAS","Y EXIGENCIAS"], color:"var(--expect)",
     def:"Cuando te imponés reglas o esperás que las cosas sean de cierta manera.",
     funcion:"Las reglas te ayudan a ordenar el mundo, pero cuando son rígidas se convierten en presión y frustración, para vos y para los demás.",
     hacer:["Cambiá «debería» por «me gustaría» o «prefiero».","Preguntate de dónde viene esa regla y si te sigue sirviendo.","Aceptá que no todo depende del mérito ni del esfuerzo.","Tratate con la misma flexibilidad que tendrías con alguien querido."]
   },
   filtro:{
-    name:"Filtro de la realidad", color:"var(--filtro)",
+    name:"Filtro de la realidad", wl:["FILTRO DE","LA REALIDAD"], color:"var(--filtro)",
     def:"Cuando tu mente se enfoca en una parte de la información e ignora el resto.",
     funcion:"Prestar atención a lo que puede salir mal te ayuda a cuidarte. Pero si solo mirás eso, la foto que te queda está incompleta.",
     hacer:["Ampliá la foto: ¿qué más pasó además de eso?","Anotá también lo que salió bien, aunque te parezca poco.","Preguntate qué vería alguien de afuera.","Antes de predecir, buscá datos concretos."]

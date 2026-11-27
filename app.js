@@ -58,6 +58,8 @@ function arc(r1,r2,a1,a2){
 const segEls = {};
 const rotG = document.createElementNS(NS,"g"); svg.appendChild(rotG);
 let theta = 0; const texts = [];
+// los textos visibles van en una capa decorativa aparte: cada botón se nombra solo con aria-label
+const labelsG = document.createElementNS(NS,"g"); labelsG.setAttribute("aria-hidden","true");
 function placeText(t){
   const eff = ((t._mid+theta)%360+360)%360, abs = eff<180 ? eff-90 : eff+90;
   t.setAttribute("transform", `translate(${t._x} ${t._y}) rotate(${abs-theta})`);
@@ -144,12 +146,14 @@ function addSeg(n, a1, a2){
     t.appendChild(sp);
   });
   t._avail = r2 - r1 - 24; t._fs = FONT[n.level];
-  g.appendChild(t);
+  const lab = document.createElementNS(NS,"g"); lab.setAttribute("class","lab");
+  lab.appendChild(t); labelsG.appendChild(lab); g._lab = lab;
   g.addEventListener("click", () => { if(dragged) return; select(n.id); });
   g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(n.id); }});
   rotG.appendChild(g); segEls[n.id] = g;
 }
 const total = roots.reduce((k,c) => k + c.children.length, 0);
+function syncLabels(){ Object.values(segEls).forEach(g => g._lab.setAttribute("class", "lab" + (g.classList.contains("on") ? " on" : ""))); }
 const STEP = 360/total;
 let a = -roots[0].children.length*STEP/2;
 roots.forEach(core => {
@@ -157,6 +161,7 @@ roots.forEach(core => {
   core.children.forEach(d => { addSeg(d, a, a+STEP); a += STEP; });
   addSeg(core, c0, a);
 });
+rotG.appendChild(labelsG);
 // centro
 const hub = document.createElementNS(NS,"g");
 hub.setAttribute("class","hub"); hub.setAttribute("tabindex","0"); hub.setAttribute("role","button");
@@ -301,7 +306,7 @@ function select(id, {focus=true}={}){
   current = id;
   Object.values(segEls).forEach(g => { g.classList.remove("on","sel"); g.removeAttribute("aria-current"); });
   const pstatus = document.getElementById("pstatus");
-  if(!id){ svg.classList.remove("has-sel"); renderIntro(); pstatus.textContent = T.introTitle; return; }
+  if(!id){ svg.classList.remove("has-sel"); syncLabels(); renderIntro(); pstatus.textContent = T.introTitle; return; }
   const n = nodes[id];
   svg.classList.add("has-sel");
   // camino + descendientes visibles
@@ -309,6 +314,7 @@ function select(id, {focus=true}={}){
   const mark = x => { segEls[x.id].classList.add("on"); x.children.forEach(mark); };
   mark(n);
   segEls[id].classList.add("sel"); segEls[id].setAttribute("aria-current","true");
+  syncLabels();
   focusSeg(id);
   renderNode(n);
   pstatus.textContent = `${n.name}. ${LEVEL[n.level]}. ${n.def}`;

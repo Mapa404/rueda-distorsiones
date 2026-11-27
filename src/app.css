@@ -40,12 +40,14 @@
   @media (max-width:900px){.wheel-wrap{position:static}}
   svg.wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(42,41,37,.10))}
   .seg path{stroke:var(--line);stroke-width:1.4;transition:opacity .25s ease, filter .25s ease;cursor:pointer}
-  .seg text{pointer-events:none;fill:var(--ink);font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.02em;transition:opacity .25s ease}
+  .lab text{pointer-events:none;fill:var(--ink);font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.02em;transition:opacity .25s ease}
   .seg:hover path{filter:brightness(.94)}
   .seg:focus{outline:none}
   .seg:focus-visible path{stroke:var(--focus);stroke-width:4}
   .wheel.has-sel .seg:not(.on) path{opacity:.28}
-  .wheel.has-sel .seg:not(.on) text{opacity:.35}
+  .wheel.has-sel .lab:not(.on){opacity:.35}
+  .lab{transition:opacity .25s ease}
+  .lab{pointer-events:none}
   .seg.sel path{stroke-width:3.5}
   .hub{cursor:pointer}
   .hub circle{fill:var(--paper);stroke:var(--line);stroke-width:1.4}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rueda-distorsiones.vercel.app/sitemap.xml

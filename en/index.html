@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive Distortions Wheel · Spot your mind's shortcuts</title>
+<meta name="description" content="Interactive cognitive distortions wheel: 5 families and 16 ways your mind interprets reality, with examples, questions to challenge them and another way to think about them.">
+<meta name="keywords" content="cognitive distortions, cognitive distortions wheel, automatic thoughts, cognitive therapy, catastrophizing, all-or-nothing thinking, mental health">
+<meta name="author" content="Mapa Bianchi">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="canonical" href="https://rueda-distorsiones.vercel.app/en/">
+<link rel="alternate" hreflang="es" href="https://rueda-distorsiones.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://rueda-distorsiones.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://rueda-distorsiones.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cognitive Distortions Wheel">
+<meta property="og:url" content="https://rueda-distorsiones.vercel.app/en/">
+<meta property="og:title" content="Cognitive Distortions Wheel">
+<meta property="og:description" content="Spot your mind's shortcuts and try another way of thinking. 16 distortions explained.">
+<meta property="og:image" content="https://rueda-distorsiones.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cognitive distortions wheel in five colors: interpretation, rigid thinking, magnifying the negative, expectations and demands, and reality filter.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cognitive Distortions Wheel">
+<meta name="twitter:description" content="Spot your mind's shortcuts and try another way of thinking. 16 distortions explained.">
+<meta name="twitter:image" content="https://rueda-distorsiones.vercel.app/og.png">
+<meta name="twitter:image:alt" content="Cognitive distortions wheel in five colors: interpretation, rigid thinking, magnifying the negative, expectations and demands, and reality filter.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cognitive Distortions Wheel", "url": "https://rueda-distorsiones.vercel.app/en/", "description": "Interactive cognitive distortions wheel: 5 families and 16 ways your mind interprets reality, with examples, questions to challenge them and another way to think about them.", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Mapa Bianchi", "url": "https://mapabianchi.online"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<a class="skip" href="#lista">Skip to the list of distortions</a>
+
+<header class="top">
+  <nav class="lang" aria-label="Language"><a href="/" hreflang="es" lang="es"><abbr title="Español" style="text-decoration:none">ES</abbr></a><a href="/en/" hreflang="en" lang="en" aria-current="page"><abbr title="English" style="text-decoration:none">EN</abbr></a></nav>
+  <p class="eyebrow">Mental health</p>
+  <h1>Cognitive distortions wheel</h1>
+  <p class="lede">Ways your mind interprets reality. Spotting them is the first step to not believing everything you think. Start at the center, find the one that sounds like your thought and try another way of seeing it.</p>
+</header>
+
+<div class="toolbar">
+  <div class="search">
+    <label for="q">Search for a distortion or a phrase</label>
+    <input id="q" type="search" placeholder="Search for a distortion or a phrase: always, fault, should…" autocomplete="off" aria-controls="res" aria-expanded="false">
+    <ul class="results" id="res" hidden></ul>
+  </div>
+  <button class="btn" id="reset" type="button">Back to start</button>
+  <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span></button>
+</div>
+
+<main>
+  <div class="wheel-wrap">
+    <button type="button" id="zclose" class="zclose" aria-label="Close large wheel"><span class="x" aria-hidden="true">✕</span> Close</button>
+    <svg class="wheel" id="wheel" viewBox="-500 -500 1000 1000" role="group" aria-label="Cognitive distortions wheel: 5 families and 16 distortions"></svg>
+    <div class="zoombar" role="group" aria-label="Wheel size">
+      <button type="button" id="zout" aria-label="Zoom out"><span class="zl" aria-hidden="true">−</span></button>
+      <button type="button" id="zin" aria-label="Zoom in"><span class="zl" aria-hidden="true">+</span></button>
+      <button type="button" id="rleft" aria-label="Turn left"><span class="zl" aria-hidden="true">↺</span></button>
+      <button type="button" id="rright" aria-label="Turn right"><span class="zl" aria-hidden="true">↻</span></button>
+      <button type="button" id="zreset">Reset</button>
+      <button type="button" id="zbig" aria-pressed="false">Large wheel</button>
+    </div>
+    <p class="wheel-note">Tap any part of the wheel. Use + and − to enlarge it, and ↺ ↻ (or drag it) to turn it.</p>
+  </div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<section class="list" id="lista" aria-labelledby="lista-t">
+  <h2 id="lista-t">All distortions</h2>
+  <p>The same wheel as a list. Choose any distortion to see how it sounds and what you can do.</p>
+  <div id="families"></div>
+</section>
+
+<section class="control" id="control" aria-labelledby="control-t">
+  <h2 id="control-t">What's in your control</h2>
+  <p>Many distortions show up when we try to control what doesn't depend on us, or forget what does. Sorting it out lowers the anxiety and shows you where to start.</p>
+  <div class="ctl">
+    <div class="ctl-in">
+      <h3>In your control</h3>
+      <ul><li>My attitude</li><li>How I choose to see things</li><li>How I talk to myself</li><li>My habits</li><li>My words and how I communicate</li><li>My decisions</li><li>What I do to feel good</li><li>How I manage my time</li><li>My boundaries</li><li>My effort</li><li>What I give to others</li></ul>
+    </div>
+    <div class="ctl-out">
+      <h3>Out of your control</h3>
+      <ul><li>The weather</li><li>Other people's decisions</li><li>What others think of me</li><li>How others treat me</li><li>The unexpected</li><li>Other people's opinions</li><li>What others do</li><li>The past</li><li>The future</li><li>Criticism</li><li>Other people's mistakes</li><li>Other people's lives</li><li>The world</li><li>Plans that don't go as expected</li></ul>
+    </div>
+  </div>
+  <p class="ctl-tip">When something worries you, ask yourself: is this inside or outside the circle? If it's outside, let go of what you can. If it's inside, choose one small step.</p>
+</section>
+
+<section class="mind" aria-labelledby="mind-t">
+  <h2 id="mind-t">Remember that your mind…</h2>
+  <p>These shortcuts aren't your fault. They exist for a reason:</p>
+  <ul>
+    <li><span style="background:var(--interp)"></span>Is trying to protect you.</li>
+    <li><span style="background:var(--rigido)"></span>Saves energy, though not always in the best way.</li>
+    <li><span style="background:var(--ampli)"></span>Is trying to make sense of what happens.</li>
+    <li><span style="background:var(--expect)"></span>Relies on past experiences and learning.</li>
+  </ul>
+</section>
+
+<section class="about" aria-label="About this wheel">
+  <div>
+    <h2>How to use it</h2>
+    <p>When a thought upsets you or holds you back, pause for a moment and write it down exactly as you tell it to yourself. Then find which of the five families on the wheel is closest and work your way out to the distortion. It's normal for one thought to have more than one.</p>
+    <p>Spotting a distortion doesn't make it go away, but it gives you distance: it helps you see it's an interpretation and not a fact, and choose more freely what to do.</p>
+  </div>
+  <div>
+    <h2>An important note</h2>
+    <p>This wheel is a tool for getting to know yourself, not a diagnosis or a substitute for professional help. If these thoughts are very frequent, overwhelm you or get in the way of your life, talk to a psychologist or your doctor.</p>
+    <div class="help" id="help-static"></div>
+  </div>
+</section>
+
+<footer>Content based on the cognitive distortions wheel by <a href="https://www.instagram.com/hablando_contigo_psic/" rel="noopener">@hablando_contigo_psic</a>. Designed by <a href="https://mapabianchi.online" rel="author">Mapa Bianchi</a> and coded by <a href="https://claude.ai" rel="noopener">Claude</a>.</footer>
+
+<script src="../data-en.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

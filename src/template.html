@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{pre}}app.css">
+</head>
+<body>
+<a class="skip" href="#lista">{{skip}}</a>
+
+<header class="top">
+  <nav class="lang" aria-label="{{lang_label}}"><a href="/" hreflang="es" lang="es"{{es_cur}}><abbr title="Español" style="text-decoration:none">ES</abbr></a><a href="/en/" hreflang="en" lang="en"{{en_cur}}><abbr title="English" style="text-decoration:none">EN</abbr></a></nav>
+  <p class="eyebrow">{{eyebrow}}</p>
+  <h1>{{h1}}</h1>
+  <p class="lede">{{lede}}</p>
+</header>
+
+<div class="toolbar">
+  <div class="search">
+    <label for="q">{{search_label}}</label>
+    <input id="q" type="search" placeholder="{{search_ph}}" autocomplete="off" aria-controls="res" aria-expanded="false">
+    <ul class="results" id="res" hidden></ul>
+  </div>
+  <button class="btn" id="reset" type="button">{{reset}}</button>
+  <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>{{sound}}</span></button>
+</div>
+
+<main>
+  <div class="wheel-wrap">
+    <button type="button" id="zclose" class="zclose" aria-label="{{zclose_label}}"><span class="x" aria-hidden="true">✕</span> {{zclose}}</button>
+    <svg class="wheel" id="wheel" viewBox="-500 -500 1000 1000" role="group" aria-label="{{wheel_label}}"></svg>
+    <div class="zoombar" role="group" aria-label="{{zoom_label}}">
+      <button type="button" id="zout" aria-label="{{zout}}"><span class="zl" aria-hidden="true">−</span></button>
+      <button type="button" id="zin" aria-label="{{zin}}"><span class="zl" aria-hidden="true">+</span></button>
+      <button type="button" id="rleft" aria-label="{{rleft}}"><span class="zl" aria-hidden="true">↺</span></button>
+      <button type="button" id="rright" aria-label="{{rright}}"><span class="zl" aria-hidden="true">↻</span></button>
+      <button type="button" id="zreset">{{zreset}}</button>
+      <button type="button" id="zbig" aria-pressed="false">{{zbig}}</button>
+    </div>
+    <p class="wheel-note">{{note}}</p>
+  </div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<section class="list" id="lista" aria-labelledby="lista-t">
+  <h2 id="lista-t">{{list_title}}</h2>
+  <p>{{list_text}}</p>
+  <div id="families"></div>
+</section>
+
+<section class="control" id="control" aria-labelledby="control-t">
+  <h2 id="control-t">{{ctl_title}}</h2>
+  <p>{{ctl_text}}</p>
+  <div class="ctl">
+    <div class="ctl-in">
+      <h3>{{ctl_in}}</h3>
+      <ul>{{ctl_in_items}}</ul>
+    </div>
+    <div class="ctl-out">
+      <h3>{{ctl_out}}</h3>
+      <ul>{{ctl_out_items}}</ul>
+    </div>
+  </div>
+  <p class="ctl-tip">{{ctl_tip}}</p>
+</section>
+
+<section class="mind" aria-labelledby="mind-t">
+  <h2 id="mind-t">{{mind_title}}</h2>
+  <p>{{mind_text}}</p>
+  <ul>
+    <li><span style="background:var(--interp)"></span>{{mind1}}</li>
+    <li><span style="background:var(--rigido)"></span>{{mind2}}</li>
+    <li><span style="background:var(--ampli)"></span>{{mind3}}</li>
+    <li><span style="background:var(--expect)"></span>{{mind4}}</li>
+  </ul>
+</section>
+
+<section class="about" aria-label="{{about_label}}">
+  <div>
+    <h2>{{about_title}}</h2>
+    <p>{{about1}}</p>
+    <p>{{about2}}</p>
+  </div>
+  <div>
+    <h2>{{warn_title}}</h2>
+    <p>{{warn}}</p>
+    <div class="help" id="help-static"></div>
+  </div>
+</section>
+
+<footer>{{footer}}</footer>
+
+<script src="{{pre}}data-{{lang}}.js"></script>
+<script src="{{pre}}app.js"></script>
+</body>
+</html>

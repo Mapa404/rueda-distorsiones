@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rueda de distorsiones cognitivas · Reconocé los atajos de tu mente</title>
+<meta name="description" content="Rueda interactiva de distorsiones cognitivas: 5 familias y 16 formas en las que tu mente interpreta la realidad, con ejemplos, preguntas para cuestionarlas y otra forma de pensarlas.">
+<meta name="keywords" content="distorsiones cognitivas, rueda de distorsiones cognitivas, pensamientos automáticos, terapia cognitiva, catastrofismo, pensamiento todo o nada, salud mental">
+<meta name="author" content="Mapa Bianchi">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F6F2EA">
+<link rel="canonical" href="https://rueda-distorsiones.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://rueda-distorsiones.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://rueda-distorsiones.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://rueda-distorsiones.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rueda de distorsiones cognitivas">
+<meta property="og:url" content="https://rueda-distorsiones.vercel.app/">
+<meta property="og:title" content="Rueda de distorsiones cognitivas">
+<meta property="og:description" content="Reconocé los atajos de tu mente y probá otra forma de pensar. 16 distorsiones explicadas.">
+<meta property="og:image" content="https://rueda-distorsiones.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rueda de distorsiones cognitivas en cinco colores: interpretación, pensamiento rígido, amplificación de lo negativo, expectativas y exigencias, y filtro de la realidad.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rueda de distorsiones cognitivas">
+<meta name="twitter:description" content="Reconocé los atajos de tu mente y probá otra forma de pensar. 16 distorsiones explicadas.">
+<meta name="twitter:image" content="https://rueda-distorsiones.vercel.app/og.png">
+<meta name="twitter:image:alt" content="Rueda de distorsiones cognitivas en cinco colores: interpretación, pensamiento rígido, amplificación de lo negativo, expectativas y exigencias, y filtro de la realidad.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rueda de distorsiones cognitivas", "url": "https://rueda-distorsiones.vercel.app/", "description": "Rueda interactiva de distorsiones cognitivas: 5 familias y 16 formas en las que tu mente interpreta la realidad, con ejemplos, preguntas para cuestionarlas y otra forma de pensarlas.", "inLanguage": "es-AR", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Mapa Bianchi", "url": "https://mapabianchi.online"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#lista">Saltar a la lista de distorsiones</a>
+
+<header class="top">
+  <nav class="lang" aria-label="Idioma"><a href="/" hreflang="es" lang="es" aria-current="page"><abbr title="Español" style="text-decoration:none">ES</abbr></a><a href="/en/" hreflang="en" lang="en"><abbr title="English" style="text-decoration:none">EN</abbr></a></nav>
+  <p class="eyebrow">Salud mental</p>
+  <h1>Rueda de distorsiones cognitivas</h1>
+  <p class="lede">Formas en las que tu mente interpreta la realidad. Reconocerlas es el primer paso para no creerte todo lo que pensás. Empezá por el centro, encontrá la que se parece a tu pensamiento y probá otra forma de verlo.</p>
+</header>
+
+<div class="toolbar">
+  <div class="search">
+    <label for="q">Buscar una distorsión o una frase</label>
+    <input id="q" type="search" placeholder="Buscá una distorsión o una frase: siempre, culpa, debería…" autocomplete="off" aria-controls="res" aria-expanded="false">
+    <ul class="results" id="res" hidden></ul>
+  </div>
+  <button class="btn" id="reset" type="button">Volver al inicio</button>
+  <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sonido</span></button>
+</div>
+
+<main>
+  <div class="wheel-wrap">
+    <button type="button" id="zclose" class="zclose" aria-label="Cerrar rueda grande"><span class="x" aria-hidden="true">✕</span> Cerrar</button>
+    <svg class="wheel" id="wheel" viewBox="-500 -500 1000 1000" role="group" aria-label="Rueda de distorsiones cognitivas: 5 familias y 16 distorsiones"></svg>
+    <div class="zoombar" role="group" aria-label="Tamaño de la rueda">
+      <button type="button" id="zout" aria-label="Alejar"><span class="zl" aria-hidden="true">−</span></button>
+      <button type="button" id="zin" aria-label="Acercar"><span class="zl" aria-hidden="true">+</span></button>
+      <button type="button" id="rleft" aria-label="Girar a la izquierda"><span class="zl" aria-hidden="true">↺</span></button>
+      <button type="button" id="rright" aria-label="Girar a la derecha"><span class="zl" aria-hidden="true">↻</span></button>
+      <button type="button" id="zreset">Restablecer</button>
+      <button type="button" id="zbig" aria-pressed="false">Rueda grande</button>
+    </div>
+    <p class="wheel-note">Tocá cualquier parte de la rueda. Con + y − la podés ampliar, y con ↺ ↻ (o arrastrándola) la podés girar.</p>
+  </div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<section class="list" id="lista" aria-labelledby="lista-t">
+  <h2 id="lista-t">Todas las distorsiones</h2>
+  <p>La misma rueda, en formato de lista. Elegí cualquier distorsión para ver cómo suena y qué podés hacer.</p>
+  <div id="families"></div>
+</section>
+
+<section class="control" id="control" aria-labelledby="control-t">
+  <h2 id="control-t">Qué está en tu control</h2>
+  <p>Muchas distorsiones aparecen cuando intentamos controlar lo que no depende de nosotros, o cuando nos olvidamos de lo que sí. Separarlo baja la angustia y te muestra por dónde empezar.</p>
+  <div class="ctl">
+    <div class="ctl-in">
+      <h3>En tu control</h3>
+      <ul><li>Mi actitud</li><li>Cómo elijo ver las cosas</li><li>Cómo me hablo</li><li>Mis hábitos</li><li>Mis palabras y mi forma de comunicar</li><li>Mis decisiones</li><li>Lo que hago para sentirme bien</li><li>Cómo gestiono mi tiempo</li><li>Mis límites</li><li>Mi esfuerzo</li><li>Lo que aporto a los demás</li></ul>
+    </div>
+    <div class="ctl-out">
+      <h3>Fuera de tu control</h3>
+      <ul><li>El clima</li><li>Las decisiones de los demás</li><li>Lo que piensan de mí</li><li>Cómo me tratan los demás</li><li>Los imprevistos</li><li>Las opiniones de otras personas</li><li>Lo que hacen otras personas</li><li>El pasado</li><li>El futuro</li><li>Las críticas</li><li>Los errores de otras personas</li><li>La vida de los demás</li><li>El mundo</li><li>Los planes que no salen como espero</li></ul>
+    </div>
+  </div>
+  <p class="ctl-tip">Cuando algo te preocupe, preguntate: ¿esto está adentro o afuera del círculo? Si está afuera, soltá lo que puedas. Si está adentro, elegí un paso pequeño.</p>
+</section>
+
+<section class="mind" aria-labelledby="mind-t">
+  <h2 id="mind-t">Recordá que tu mente…</h2>
+  <p>Estos atajos no son un error tuyo. Tienen una razón de ser:</p>
+  <ul>
+    <li><span style="background:var(--interp)"></span>Intenta protegerte.</li>
+    <li><span style="background:var(--rigido)"></span>Ahorra energía, aunque no siempre de la mejor forma.</li>
+    <li><span style="background:var(--ampli)"></span>Intenta darle sentido a lo que pasa.</li>
+    <li><span style="background:var(--expect)"></span>Se basa en experiencias y aprendizajes previos.</li>
+  </ul>
+</section>
+
+<section class="about" aria-label="Sobre esta rueda">
+  <div>
+    <h2>Cómo usarla</h2>
+    <p>Cuando un pensamiento te angustia o te frena, frená un momento y escribilo tal como te lo decís. Después buscá en la rueda cuál de las cinco familias se le parece más y bajá hasta la distorsión. Es normal que un mismo pensamiento tenga más de una.</p>
+    <p>Reconocer una distorsión no la hace desaparecer, pero te da distancia: te ayuda a ver que es una interpretación y no un hecho, y a elegir con más libertad qué hacer.</p>
+  </div>
+  <div>
+    <h2>Un aviso importante</h2>
+    <p>Esta rueda es una herramienta para conocerte, no un diagnóstico ni un reemplazo de la ayuda profesional. Si estos pensamientos son muy frecuentes, te desbordan o te impiden hacer tu vida, hablalo con una psicóloga, un psicólogo o tu médico de cabecera.</p>
+    <div class="help" id="help-static"></div>
+  </div>
+</section>
+
+<footer>Contenido basado en la rueda de distorsiones cognitivas de <a href="https://www.instagram.com/hablando_contigo_psic/" rel="noopener">@hablando_contigo_psic</a>. Pensada por <a href="https://mapabianchi.online" rel="author">Mapa Bianchi</a> y programada por <a href="https://claude.ai" rel="noopener">Claude</a>.</footer>
+
+<script src="data-es.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

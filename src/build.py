@@ -11,7 +11,7 @@ CLAUDE = '<a href="https://claude.ai" rel="noopener">Claude</a>'
 
 TXT = {
   "es": {
-    "html_lang": "es-AR", "path": "/", "og_locale": "es_AR", "og_alt_locale": "en_US", "pre": "",
+    "html_lang": "es-AR", "path": "/", "og_locale": "es_AR", "og_alt_locale": "en_US", "pre": "", "og_img": "og.png",
     "title": "Rueda de distorsiones cognitivas · Reconocé los atajos de tu mente",
     "desc": "Rueda interactiva de distorsiones cognitivas: 5 familias y 16 formas en las que tu mente interpreta la realidad, con ejemplos, preguntas para cuestionarlas y otra forma de pensarlas.",
     "og_title": "Rueda de distorsiones cognitivas",
@@ -48,7 +48,7 @@ TXT = {
     "footer": f"Contenido basado en la rueda de distorsiones cognitivas de {IG}. Pensada por {MAPA} y programada por {CLAUDE}.",
   },
   "en": {
-    "html_lang": "en", "path": "/en/", "og_locale": "en_US", "og_alt_locale": "es_AR", "pre": "../",
+    "html_lang": "en", "path": "/en/", "og_locale": "en_US", "og_alt_locale": "es_AR", "pre": "../", "og_img": "og-en.png",
     "title": "Cognitive Distortions Wheel · Spot your mind's shortcuts",
     "desc": "Interactive cognitive distortions wheel: 5 families and 16 ways your mind interprets reality, with examples, questions to challenge them and another way to think about them.",
     "og_title": "Cognitive Distortions Wheel",
@@ -110,7 +110,7 @@ def head(lang):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{m["og_title"]}">
 <meta property="og:description" content="{m["og_desc"]}">
-<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image" content="{SITE}/{m["og_img"]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{m["img_alt"]}">
@@ -119,7 +119,7 @@ def head(lang):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{m["og_title"]}">
 <meta name="twitter:description" content="{m["og_desc"]}">
-<meta name="twitter:image" content="{SITE}/og.png">
+<meta name="twitter:image" content="{SITE}/{m["og_img"]}">
 <meta name="twitter:image:alt" content="{m["img_alt"]}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
 

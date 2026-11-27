@@ -47,10 +47,12 @@
   <p class="lede">Formas en las que tu mente interpreta la realidad. Reconocerlas es el primer paso para no creerte todo lo que pensás. Empezá por el centro, encontrá la que se parece a tu pensamiento y probá otra forma de verlo.</p>
 </header>
 
-<div class="toolbar">
-  <div class="search">
+<div class="toolbar" role="region" aria-label="Búsqueda y opciones">
+  <div class="search" role="search">
     <label for="q">Buscar una distorsión o una frase</label>
-    <input id="q" type="search" placeholder="Buscá una distorsión o una frase: siempre, culpa, debería…" autocomplete="off" aria-controls="res" aria-expanded="false">
+    <input id="q" type="search" placeholder="Buscá una distorsión o una frase: siempre, culpa, debería…" autocomplete="off" aria-describedby="qhint">
+    <p id="qhint" class="sr-only">Los resultados aparecen debajo mientras escribís. Usá la flecha abajo para recorrerlos.</p>
+    <p id="qstatus" class="sr-only" role="status" aria-live="polite"></p>
     <ul class="results" id="res" hidden></ul>
   </div>
   <button class="btn" id="reset" type="button">Volver al inicio</button>
@@ -71,7 +73,8 @@
     </div>
     <p class="wheel-note">Tocá cualquier parte de la rueda. Con + y − la podés ampliar, y con ↺ ↻ (o arrastrándola) la podés girar.</p>
   </div>
-  <section class="panel" id="panel" aria-live="polite"></section>
+  <section class="panel" id="panel" aria-labelledby="ptitle"></section>
+  <p id="pstatus" class="sr-only" role="status" aria-live="polite"></p>
 </main>
 
 <section class="list" id="lista" aria-labelledby="lista-t">
@@ -84,7 +87,7 @@
   <h2 id="stop-t">La técnica STOP</h2>
   <p>Para los momentos en que un pensamiento o una emoción te empuja a reaccionar ya. STOP abre un espacio entre lo que pasa y lo que hacés. Cada letra es un paso:</p>
   <ol>
-    <li><span class="letter" style="background:var(--interp)" aria-hidden="true">S</span><h3>Stop</h3><p>Frená. No actúes todavía, aunque el impulso sea fuerte. Esa pausa evita la respuesta automática, que no suele ser la más sabia.</p><p class="ex">Por ejemplo: no mandar ese mensaje, dejar el celular o quedarte en silencio unos segundos.</p></li>
+    <li><span class="letter" style="background:var(--interp)" aria-hidden="true">S</span><h3><span lang="en">Stop</span></h3><p>Frená. No actúes todavía, aunque el impulso sea fuerte. Esa pausa evita la respuesta automática, que no suele ser la más sabia.</p><p class="ex">Por ejemplo: no mandar ese mensaje, dejar el celular o quedarte en silencio unos segundos.</p></li>
     <li><span class="letter" style="background:var(--rigido)" aria-hidden="true">T</span><h3>Tomá aire</h3><p>Respirá una vez, lento, y soltá el aire más despacio de lo que lo tomaste. Eso calma el cuerpo y marca el paso de reaccionar a elegir.</p><p class="ex">Si te ayuda un ritmo: inhalá, sostené, exhalá y sostené, contando lo mismo en cada paso.</p></li>
     <li><span class="letter" style="background:var(--ampli)" aria-hidden="true">O</span><h3>Observá</h3><p>Mirá sin juzgar qué pasa adentro y afuera tuyo: qué emoción sentís, en qué parte del cuerpo y qué pensamientos aparecen. Separá lo que pasó de la historia que te cuenta la emoción.</p><p class="ex">Acá te sirve la rueda: ¿a qué distorsión se parece lo que estás pensando?</p></li>
     <li><span class="letter" style="background:var(--expect)" aria-hidden="true">P</span><h3>Proseguí con atención</h3><p>Elegí tu próximo paso a propósito. ¿Qué querés lograr en los próximos minutos? ¿Qué respuesta va con lo que te importa?</p><p class="ex">A veces es irte, hablar con firmeza o esperar un poco más. Que decidas vos, no la emoción.</p></li>

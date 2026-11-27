@@ -1,7 +1,7 @@
 const HELP_HTML = `
   <p><strong>If you feel you can't go on or you're thinking about hurting yourself, you are not alone.</strong> You can call right now:</p>
   <ul>
-    <li><a href="tel:135">135</a> · Centro de Asistencia al Suicida, free from Buenos Aires City and Greater Buenos Aires</li>
+    <li><a href="tel:135">135</a> · <span lang="es">Centro de Asistencia al Suicida</span>, free from Buenos Aires City and Greater Buenos Aires</li>
     <li><a href="tel:+541152751135">(011) 5275-1135</a> · the same service, from anywhere in Argentina</li>
     <li><a href="tel:08009990091">0800-999-0091</a> · National Mental Health Line (Argentina), free, 24 hours</li>
     <li><a href="tel:911">911</a> or the nearest emergency room · if there is immediate danger</li>
@@ -73,6 +73,7 @@ const WHEEL = [
 const CTL = ["Mind reading","Personalization","Control fallacy","Catastrophizing","Fortune telling"];
 
 const T = {
+  result1:"result", resultN:"results",
   stopHead:"If it sweeps you along", stopText:"When the thought pushes you to react right now, pause with four steps.", stopLink:"Try the STOP technique",
   ctlHead:"In your control", ctlText:"Sorting what depends on you from what doesn't helps a lot with this distortion.", ctlLink:"See what's in your control",
   levels:["Distortion family","Distortion"],

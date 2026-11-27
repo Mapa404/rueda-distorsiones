@@ -75,6 +75,7 @@ const WHEEL = [
 const CTL = ["Lectura de mente","Personalización","Falacia de control","Catastrofismo","Adivinación"];
 
 const T = {
+  result1:"resultado", resultN:"resultados",
   stopHead:"Si te arrastra", stopText:"Cuando el pensamiento te empuja a reaccionar ya, frená con cuatro pasos.", stopLink:"Probá la técnica STOP",
   ctlHead:"En tu control", ctlText:"Separar lo que depende de vos de lo que no ayuda mucho con esta distorsión.", ctlLink:"Ver qué está en tu control",
   levels:["Familia de distorsiones","Distorsión"],

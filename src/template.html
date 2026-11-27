@@ -19,10 +19,12 @@
   <p class="lede">{{lede}}</p>
 </header>
 
-<div class="toolbar">
-  <div class="search">
+<div class="toolbar" role="region" aria-label="{{tools_label}}">
+  <div class="search" role="search">
     <label for="q">{{search_label}}</label>
-    <input id="q" type="search" placeholder="{{search_ph}}" autocomplete="off" aria-controls="res" aria-expanded="false">
+    <input id="q" type="search" placeholder="{{search_ph}}" autocomplete="off" aria-describedby="qhint">
+    <p id="qhint" class="sr-only">{{search_hint}}</p>
+    <p id="qstatus" class="sr-only" role="status" aria-live="polite"></p>
     <ul class="results" id="res" hidden></ul>
   </div>
   <button class="btn" id="reset" type="button">{{reset}}</button>
@@ -43,7 +45,8 @@
     </div>
     <p class="wheel-note">{{note}}</p>
   </div>
-  <section class="panel" id="panel" aria-live="polite"></section>
+  <section class="panel" id="panel" aria-labelledby="ptitle"></section>
+  <p id="pstatus" class="sr-only" role="status" aria-live="polite"></p>
 </main>
 
 <section class="list" id="lista" aria-labelledby="lista-t">

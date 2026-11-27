@@ -61,6 +61,7 @@ let theta = 0; const texts = [];
 function placeText(t){
   const eff = ((t._mid+theta)%360+360)%360, abs = eff<180 ? eff-90 : eff+90;
   t.setAttribute("transform", `translate(${t._x} ${t._y}) rotate(${abs-theta})`);
+  if(t._hyR) t._hyR.forEach(r => r.setAttribute("transform", t.getAttribute("transform")));
 }
 function setTheta(v){ theta = ((v%360)+360)%360; rotG.setAttribute("transform", `rotate(${theta})`); texts.forEach(placeText); }
 // corta palabras largas con guion (para que la letra no tenga que achicarse)
@@ -72,14 +73,20 @@ const HYPH = {"PERSONALIZACIÓN":"PERSONALI-|ZACIÓN","GENERALIZACIÓN":"GENERAL
   "CATASTROPHIZING":"CATASTRO-|PHIZING","MAGNIFICATION":"MAGNIFI-|CATION","MAGNIFYING":"MAGNIFY-|ING","MINIMIZATION":"MINIMI-|ZATION",
   "EXPECTATIONS":"EXPECTA-|TIONS","DISTORTIONS":"DISTOR-|TIONS","ABSTRACTION":"ABSTRAC-|TION","SELECTIVE":"SELEC-|TIVE",
   "EMOTIONAL":"EMOTION-|AL","REASONING":"REASON-|ING","ALL-OR-NOTHING":"ALL-OR-|NOTHING","GENERALIZATION":"GENERALI-|ZATION"};
+const SH = "\u00AD";
 function splitLabel(txt, max){
   const words = [];
-  txt.split(" ").forEach(w => { if(w.length > max && HYPH[w]) words.push(...HYPH[w].split("|")); else words.push(w); });
+  // SH marca un corte de palabra (guion dibujado); un "-" que ya estaba en la palabra queda como texto
+  txt.split(" ").forEach(w => {
+    if(w.length > max && HYPH[w]){
+      const [a,b] = HYPH[w].split("|");
+      words.push(w[a.length-1]==="-" ? a : a.slice(0,-1)+SH, b);
+    } else words.push(w);
+  });
   const lines = [];
   words.forEach(w => {
     const last = lines[lines.length-1];
-    if(last !== undefined && !last.endsWith("-") && (last+" "+w).length <= max) lines[lines.length-1] = last+" "+w;
-    else if(last !== undefined && last.endsWith("-") && (last+w).length <= max) lines[lines.length-1] = last.slice(0,-1)+w;
+    if(last !== undefined && !last.endsWith(SH) && !last.endsWith("-") && (last+" "+w).length <= max) lines[lines.length-1] = last+" "+w;
     else lines.push(w);
   });
   return lines;
@@ -89,7 +96,26 @@ function fitTexts(){
   texts.forEach(t => {
     t.setAttribute("font-size", t._fs);
     let w = 0; try{ w = t.getBBox().width; }catch(_){}
-    if(w > t._avail) t.setAttribute("font-size", (t._fs * t._avail / w).toFixed(2));
+    const hyW = t.querySelector("[data-hy]") ? t._fs*0.45 : 0;
+    if(w + hyW > t._avail) t.setAttribute("font-size", (t._fs * t._avail / (w + hyW)).toFixed(2));
+    drawHyphens(t);
+  });
+}
+// dibuja los guiones de corte como una rayita (no es texto, no se lee)
+function drawHyphens(t){
+  const g = t.parentNode;
+  g.querySelectorAll(".hy").forEach(r => r.remove());
+  t._hyR = [];
+  t.querySelectorAll("[data-hy]").forEach(sp => {
+    let end; try{ end = sp.getEndPositionOfChar(sp.getNumberOfChars()-1); }catch(_){ return; }
+    const fs = parseFloat(t.getAttribute("font-size"));
+    const r = document.createElementNS(NS,"rect");
+    r.setAttribute("class","hy"); r.setAttribute("aria-hidden","true");
+    r.setAttribute("x", (end.x + fs*0.06).toFixed(2)); r.setAttribute("y", (end.y - fs*0.045).toFixed(2));
+    r.setAttribute("width", (fs*0.3).toFixed(2)); r.setAttribute("height", (fs*0.09).toFixed(2));
+    r.setAttribute("transform", t.getAttribute("transform"));
+    r.style.fill = "var(--ink)"; r.style.pointerEvents = "none";
+    g.appendChild(r); t._hyR.push(r);
   });
 }
 function addSeg(n, a1, a2){
@@ -106,12 +132,16 @@ function addSeg(n, a1, a2){
   t.setAttribute("text-anchor","middle"); t.setAttribute("dominant-baseline","central");
   t.setAttribute("font-size", FONT[n.level]);
   if(n.level===0){ t.setAttribute("font-family","Fraunces, Georgia, serif"); t.style.fontFamily="var(--serif)"; t.style.letterSpacing=".03em"; }
-  const lines = (n.level===0 && CORES[n.core].wl) || splitLabel(n.name.toUpperCase(), MAXC[n.level]);
+  const lines = (n.level===0 && CORES[n.core].wl) ? CORES[n.core].wl.map(l => l.endsWith("-") ? l.slice(0,-1)+SH : l) : splitLabel(n.name.toUpperCase(), MAXC[n.level]);
   lines.forEach((ln,i) => {
     const sp = document.createElementNS(NS,"tspan");
     sp.setAttribute("x","0");
     sp.setAttribute("dy", i ? "1.15em" : `${-(lines.length-1)*0.575}em`);
-    sp.textContent = ln; t.appendChild(sp);
+    if(ln.endsWith(SH)){
+      // el guion se dibuja aparte (ver drawHyphens): así el nombre de la palabra queda entero
+      sp.textContent = ln.slice(0,-1); sp.dataset.hy = "1";
+    } else sp.textContent = ln + (i < lines.length-1 && !ln.endsWith("-") ? " " : "");
+    t.appendChild(sp);
   });
   t._avail = r2 - r1 - 24; t._fs = FONT[n.level];
   g.appendChild(t);
@@ -130,8 +160,8 @@ roots.forEach(core => {
 // centro
 const hub = document.createElementNS(NS,"g");
 hub.setAttribute("class","hub"); hub.setAttribute("tabindex","0"); hub.setAttribute("role","button");
-hub.setAttribute("aria-label",T.home);
-hub.innerHTML = `<circle r="${HUB}"/><text text-anchor="middle" y="-5">${T.hub1}</text><text text-anchor="middle" y="24">${T.hub2}</text>`;
+hub.setAttribute("aria-label",`${T.hub1} ${T.hub2} ${T.home}`);
+hub.innerHTML = `<circle r="${HUB}"/><text text-anchor="middle" y="-5">${T.hub1} </text><text text-anchor="middle" y="24">${T.hub2}</text>`;
 hub.addEventListener("click", () => select(null));
 hub.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(null); }});
 svg.appendChild(hub);
@@ -224,7 +254,7 @@ const chip = n => `<li><button class="chip" type="button" data-go="${n.id}" styl
 function renderIntro(){
   panel.innerHTML = `
     <p class="level">${T.start}</p>
-    <h2>${T.introTitle}</h2>
+    <h2 tabindex="-1" id="ptitle">${T.introTitle}</h2>
     <p class="def">${T.introDef}</p>
     <ol class="steps">
       ${T.steps.map(s=>`<li><span>${s}</span></li>`).join("")}
@@ -269,19 +299,21 @@ let current = null;
 function select(id, {focus=true}={}){
   if(id) plop(); else if(current) whoosh();
   current = id;
-  Object.values(segEls).forEach(g => g.classList.remove("on","sel"));
-  if(!id){ svg.classList.remove("has-sel"); renderIntro(); return; }
+  Object.values(segEls).forEach(g => { g.classList.remove("on","sel"); g.removeAttribute("aria-current"); });
+  const pstatus = document.getElementById("pstatus");
+  if(!id){ svg.classList.remove("has-sel"); renderIntro(); pstatus.textContent = T.introTitle; return; }
   const n = nodes[id];
   svg.classList.add("has-sel");
   // camino + descendientes visibles
   path(id).forEach(x => segEls[x.id].classList.add("on"));
   const mark = x => { segEls[x.id].classList.add("on"); x.children.forEach(mark); };
   mark(n);
-  segEls[id].classList.add("sel");
+  segEls[id].classList.add("sel"); segEls[id].setAttribute("aria-current","true");
   focusSeg(id);
   renderNode(n);
+  pstatus.textContent = `${n.name}. ${LEVEL[n.level]}. ${n.def}`;
   if(focus && window.matchMedia("(max-width:900px)").matches){
-    panel.scrollIntoView({behavior:"smooth", block:"start"});
+    panel.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start"});
   }
 }
 panel.addEventListener("click", e => {
@@ -301,9 +333,12 @@ document.getElementById("reset").addEventListener("click", () => select(null));
 // ---------- búsqueda ----------
 const q = document.getElementById("q"), res = document.getElementById("res");
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const qstatus = document.getElementById("qstatus");
+let qTimer;
 q.addEventListener("input", () => {
   const v = norm(q.value.trim());
-  if(!v){ res.hidden = true; q.setAttribute("aria-expanded","false"); return; }
+  clearTimeout(qTimer);
+  if(!v){ res.hidden = true; qstatus.textContent = ""; return; }
   const all = Object.values(nodes);
   const byName = all.filter(n => norm(n.name).includes(v));
   const byText = all.filter(n => !byName.includes(n) && n.level===1 && norm(`${n.ej} ${n.def}`).includes(v));
@@ -311,15 +346,16 @@ q.addEventListener("input", () => {
   res.innerHTML = hits.length
     ? hits.map(n => `<li><button type="button" data-id="${n.id}">${esc(n.name)} <small>${LEVEL[n.level]} · ${CORES[n.core].name}</small></button></li>`).join("")
     : `<li style="padding:8px 12px;font-size:14px;color:var(--ink-2)">${T.none}</li>`;
-  res.hidden = false; q.setAttribute("aria-expanded","true");
+  res.hidden = false;
+  qTimer = setTimeout(() => { qstatus.textContent = hits.length ? `${hits.length} ${hits.length===1 ? T.result1 : T.resultN}` : T.none; }, 500);
 });
 res.addEventListener("click", e => {
   const b = e.target.closest("[data-id]"); if(!b) return;
-  select(b.dataset.id); q.value = ""; res.hidden = true; q.setAttribute("aria-expanded","false");
+  select(b.dataset.id); q.value = ""; res.hidden = true; qstatus.textContent = "";
   document.getElementById("ptitle").focus({preventScroll:true});
 });
 q.addEventListener("keydown", e => {
-  if(e.key==="Escape"){ res.hidden = true; q.setAttribute("aria-expanded","false"); }
+  if(e.key==="Escape"){ res.hidden = true; qstatus.textContent = ""; }
   if(e.key==="ArrowDown"){ const f = res.querySelector("button"); if(f){ e.preventDefault(); f.focus(); } }
 });
 res.addEventListener("keydown", e => {

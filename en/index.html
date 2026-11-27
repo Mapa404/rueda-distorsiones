@@ -47,10 +47,12 @@
   <p class="lede">Ways your mind interprets reality. Spotting them is the first step to not believing everything you think. Start at the center, find the one that sounds like your thought and try another way of seeing it.</p>
 </header>
 
-<div class="toolbar">
-  <div class="search">
+<div class="toolbar" role="region" aria-label="Search and options">
+  <div class="search" role="search">
     <label for="q">Search for a distortion or a phrase</label>
-    <input id="q" type="search" placeholder="Search for a distortion or a phrase: always, fault, should…" autocomplete="off" aria-controls="res" aria-expanded="false">
+    <input id="q" type="search" placeholder="Search for a distortion or a phrase: always, fault, should…" autocomplete="off" aria-describedby="qhint">
+    <p id="qhint" class="sr-only">Results appear below as you type. Use the down arrow to move through them.</p>
+    <p id="qstatus" class="sr-only" role="status" aria-live="polite"></p>
     <ul class="results" id="res" hidden></ul>
   </div>
   <button class="btn" id="reset" type="button">Back to start</button>
@@ -71,7 +73,8 @@
     </div>
     <p class="wheel-note">Tap any part of the wheel. Use + and − to enlarge it, and ↺ ↻ (or drag it) to turn it.</p>
   </div>
-  <section class="panel" id="panel" aria-live="polite"></section>
+  <section class="panel" id="panel" aria-labelledby="ptitle"></section>
+  <p id="pstatus" class="sr-only" role="status" aria-live="polite"></p>
 </main>
 
 <section class="list" id="lista" aria-labelledby="lista-t">

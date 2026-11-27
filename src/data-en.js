@@ -73,6 +73,7 @@ const WHEEL = [
 const CTL = ["Mind reading","Personalization","Control fallacy","Catastrophizing","Fortune telling"];
 
 const T = {
+  stopHead:"If it sweeps you along", stopText:"When the thought pushes you to react right now, pause with four steps.", stopLink:"Try the STOP technique",
   ctlHead:"In your control", ctlText:"Sorting what depends on you from what doesn't helps a lot with this distortion.", ctlLink:"See what's in your control",
   levels:["Distortion family","Distortion"],
   inside:", inside ", home:"Back to start", hub1:"What are", hub2:"you thinking?",

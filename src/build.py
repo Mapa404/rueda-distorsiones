@@ -5,6 +5,7 @@ import json, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://rueda-distorsiones.vercel.app"
+STOPSRC = '<a href="https://cogbtherapy.com/mindfulness-meditation-blog/mindfulness-stop-skill" rel="noopener">cogbtherapy.com</a>'
 IG = '<a href="https://www.instagram.com/hablando_contigo_psic/" rel="noopener">@hablando_contigo_psic</a>'
 MAPA = '<a href="https://mapabianchi.online" rel="author">Mapa Bianchi</a>'
 CLAUDE = '<a href="https://claude.ai" rel="noopener">Claude</a>'
@@ -31,6 +32,18 @@ TXT = {
     "note": "Tocá cualquier parte de la rueda. Con + y − la podés ampliar, y con ↺ ↻ (o arrastrándola) la podés girar.",
     "list_title": "Todas las distorsiones",
     "list_text": "La misma rueda, en formato de lista. Elegí cualquier distorsión para ver cómo suena y qué podés hacer.",
+    "stop_title": "La técnica STOP",
+    "stop_text": "Para los momentos en que un pensamiento o una emoción te empuja a reaccionar ya. STOP abre un espacio entre lo que pasa y lo que hacés. Cada letra es un paso:",
+    "s1t": "Stop", "s1": "Frená. No actúes todavía, aunque el impulso sea fuerte. Esa pausa evita la respuesta automática, que no suele ser la más sabia.",
+    "s1e": "Por ejemplo: no mandar ese mensaje, dejar el celular o quedarte en silencio unos segundos.",
+    "s2t": "Tomá aire", "s2": "Respirá una vez, lento, y soltá el aire más despacio de lo que lo tomaste. Eso calma el cuerpo y marca el paso de reaccionar a elegir.",
+    "s2e": "Si te ayuda un ritmo: inhalá, sostené, exhalá y sostené, contando lo mismo en cada paso.",
+    "s3t": "Observá", "s3": "Mirá sin juzgar qué pasa adentro y afuera tuyo: qué emoción sentís, en qué parte del cuerpo y qué pensamientos aparecen. Separá lo que pasó de la historia que te cuenta la emoción.",
+    "s3e": "Acá te sirve la rueda: ¿a qué distorsión se parece lo que estás pensando?",
+    "s4t": "Proseguí con atención", "s4": "Elegí tu próximo paso a propósito. ¿Qué querés lograr en los próximos minutos? ¿Qué respuesta va con lo que te importa?",
+    "s4e": "A veces es irte, hablar con firmeza o esperar un poco más. Que decidas vos, no la emoción.",
+    "stop_note": "STOP no hace desaparecer el malestar: sirve para no empeorar las cosas en el momento. Practicala en situaciones chicas, como un mail que te molesta o una fila larga, así te sale sola cuando más la necesitás.",
+    "stop_src": "Técnica de la terapia dialéctico-conductual (DBT). Fuente: " + STOPSRC + ".",
     "ctl_title": "Qué está en tu control",
     "ctl_text": "Muchas distorsiones aparecen cuando intentamos controlar lo que no depende de nosotros, o cuando nos olvidamos de lo que sí. Separarlo baja la angustia y te muestra por dónde empezar.",
     "ctl_in": "En tu control", "ctl_out": "Fuera de tu control",
@@ -68,6 +81,18 @@ TXT = {
     "note": "Tap any part of the wheel. Use + and − to enlarge it, and ↺ ↻ (or drag it) to turn it.",
     "list_title": "All distortions",
     "list_text": "The same wheel as a list. Choose any distortion to see how it sounds and what you can do.",
+    "stop_title": "The STOP technique",
+    "stop_text": "For moments when a thought or a feeling pushes you to react right now. STOP opens a gap between what happens and what you do. Each letter is a step:",
+    "s1t": "Stop", "s1": "Freeze. Don't act yet, even if the urge is strong. That pause keeps you from the automatic response, which is rarely the wisest one.",
+    "s1e": "For example: not sending that message, putting your phone down or staying silent for a few seconds.",
+    "s2t": "Take a breath", "s2": "Take one slow breath and let the exhale run longer than the inhale. It calms your body and marks the shift from reacting to choosing.",
+    "s2e": "If a rhythm helps: breathe in, hold, breathe out and hold, with the same count for each.",
+    "s3t": "Observe", "s3": "Notice, without judging, what's happening inside and around you: which emotion you feel, where in your body, and which thoughts show up. Separate what happened from the story the emotion is telling.",
+    "s3e": "This is where the wheel helps: which distortion sounds like what you're thinking?",
+    "s4t": "Proceed mindfully", "s4": "Choose your next step on purpose. What do you want the next few minutes to achieve? Which response fits what matters to you?",
+    "s4e": "Sometimes that's leaving, speaking firmly or waiting a little longer. Let the choice be yours, not the emotion's.",
+    "stop_note": "STOP doesn't make the distress go away: it helps you not make things worse in the moment. Practice it in small situations, like an annoying email or a long line, so it comes naturally when you need it most.",
+    "stop_src": "A technique from dialectical behavior therapy (DBT). Source: " + STOPSRC + ".",
     "ctl_title": "What's in your control",
     "ctl_text": "Many distortions show up when we try to control what doesn't depend on us, or forget what does. Sorting it out lowers the anxiety and shows you where to start.",
     "ctl_in": "In your control", "ctl_out": "Out of your control",

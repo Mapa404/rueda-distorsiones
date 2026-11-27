@@ -52,6 +52,19 @@
   <div id="families"></div>
 </section>
 
+<section class="stop" id="stop" aria-labelledby="stop-t">
+  <h2 id="stop-t">{{stop_title}}</h2>
+  <p>{{stop_text}}</p>
+  <ol>
+    <li><span class="letter" style="background:var(--interp)" aria-hidden="true">S</span><h3>{{s1t}}</h3><p>{{s1}}</p><p class="ex">{{s1e}}</p></li>
+    <li><span class="letter" style="background:var(--rigido)" aria-hidden="true">T</span><h3>{{s2t}}</h3><p>{{s2}}</p><p class="ex">{{s2e}}</p></li>
+    <li><span class="letter" style="background:var(--ampli)" aria-hidden="true">O</span><h3>{{s3t}}</h3><p>{{s3}}</p><p class="ex">{{s3e}}</p></li>
+    <li><span class="letter" style="background:var(--expect)" aria-hidden="true">P</span><h3>{{s4t}}</h3><p>{{s4}}</p><p class="ex">{{s4e}}</p></li>
+  </ol>
+  <p class="stop-note">{{stop_note}}</p>
+  <p class="stop-src">{{stop_src}}</p>
+</section>
+
 <section class="control" id="control" aria-labelledby="control-t">
   <h2 id="control-t">{{ctl_title}}</h2>
   <p>{{ctl_text}}</p>

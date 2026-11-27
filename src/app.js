@@ -251,8 +251,11 @@ function renderNode(n){
     h += `<h3>${T.alt}</h3><blockquote class="quote alt">«${esc(n.alt)}»</blockquote>`;
   }
   h += `<h3>${T.todo}</h3><ul>${core.hacer.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(n.level===1){
+    h += `<div class="tip" style="margin-top:16px"><strong>${T.stopHead}</strong>${T.stopText} <button type="button" class="ctl-link" data-jump="stop">${T.stopLink}</button></div>`;
+  }
   if(n.ctl){
-    h += `<div class="tip" style="margin-top:16px"><strong>${T.ctlHead}</strong>${T.ctlText} <button type="button" class="ctl-link" data-ctl>${T.ctlLink}</button></div>`;
+    h += `<div class="tip" style="margin-top:16px"><strong>${T.ctlHead}</strong>${T.ctlText} <button type="button" class="ctl-link" data-jump="control">${T.ctlLink}</button></div>`;
   }
   if(n.level===1){
     const sibs = nodes[n.parent].children.filter(x=>x.id!==n.id);
@@ -282,8 +285,9 @@ function select(id, {focus=true}={}){
   }
 }
 panel.addEventListener("click", e => {
-  if(e.target.closest("[data-ctl]")){
-    const c = document.getElementById("control");
+  const jump = e.target.closest("[data-jump]");
+  if(jump){
+    const c = document.getElementById(jump.dataset.jump);
     c.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start"});
     c.querySelector("h2").setAttribute("tabindex","-1"); c.querySelector("h2").focus({preventScroll:true});
     return;

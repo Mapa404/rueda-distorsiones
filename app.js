@@ -254,7 +254,7 @@ const chip = n => `<li><button class="chip" type="button" data-go="${n.id}" styl
 function renderIntro(){
   panel.innerHTML = `
     <p class="level">${T.start}</p>
-    <h2>${T.introTitle}</h2>
+    <h2 tabindex="-1" id="ptitle">${T.introTitle}</h2>
     <p class="def">${T.introDef}</p>
     <ol class="steps">
       ${T.steps.map(s=>`<li><span>${s}</span></li>`).join("")}
